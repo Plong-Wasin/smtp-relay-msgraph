@@ -1,6 +1,6 @@
 # SMTP Relay → Microsoft Graph API
 
-Accepts SMTP connections from any standard client and forwards mail through the Microsoft Graph API. **No credentials are stored on the server** — the client sends Azure credentials via SMTP AUTH on every connection.
+Lightweight SMTP relay that forwards mail to Microsoft 365 via Graph API, with zero server-side credentials. Accepts SMTP connections from any standard client — the client sends Azure credentials via SMTP AUTH on every connection.
 
 ```
 [3rd party app] ──SMTP+STARTTLS──▶ [relay] ──OAuth2/Graph API──▶ [Microsoft 365]
@@ -28,7 +28,7 @@ You need an Azure App Registration with permission to send mail.
 
 ```bash
 git clone <repo>
-cd smtp-relay-microsoft
+cd smtp-relay-msgraph
 cp .env.example .env
 docker compose up -d
 ```

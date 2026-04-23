@@ -2,7 +2,7 @@ services:
   smtp-relay:
     build: .
     ports:
-      - "587:587"
+      - "${PORT:-587}:${PORT:-587}"
     volumes:
       - ./certs:/app/certs
     env_file:
