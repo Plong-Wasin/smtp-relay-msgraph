@@ -1,0 +1,10 @@
+services:
+  smtp-relay:
+    build: .
+    ports:
+      - "587:587"
+    volumes:
+      - ./certs:/app/certs
+    env_file:
+      - .env
+    restart: unless-stopped
