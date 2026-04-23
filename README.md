@@ -64,12 +64,14 @@ From:     noreply@yourcompany.com
 
 ## Environment Variables
 
-| Variable        | Default               | Description                              |
-|-----------------|-----------------------|------------------------------------------|
-| `PORT`          | `587`                 | Port the relay listens on                |
-| `TLS_KEY_PATH`  | `./certs/server.key`  | Path to TLS private key                  |
-| `TLS_CERT_PATH` | `./certs/server.cert` | Path to TLS certificate                  |
-| `NODE_ENV`      | —                     | Set to `production` to disable debug log |
+| Variable        | Default               | Description                                                                 |
+|-----------------|-----------------------|-----------------------------------------------------------------------------|
+| `HOST_PORT`     | `587`                 | Host port mapped to the container's internal SMTP port (587)                |
+| `TLS_KEY_PATH`  | `./certs/server.key`  | Path to TLS private key                                                     |
+| `TLS_CERT_PATH` | `./certs/server.cert` | Path to TLS certificate                                                     |
+| `NODE_ENV`      | —                     | Set to `production` to disable debug log                                    |
+
+The container always listens internally on port **587**. `HOST_PORT` only controls which port is exposed on the host. If running behind a reverse proxy (e.g. nginx), you can remove the `ports` mapping from `docker-compose.yml` and use `expose` instead — the proxy connects to the container directly over the Docker network.
 
 ---
 

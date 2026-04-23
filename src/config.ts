@@ -4,7 +4,7 @@ import path from "path";
 const certsDir = path.resolve(process.cwd(), "certs");
 
 export const Config = Object.freeze({
-  port: parseInt(process.env["PORT"] ?? "587", 10),
+  port: 587,
   tlsKeyPath: process.env["TLS_KEY_PATH"] ?? path.join(certsDir, "server.key"),
   tlsCertPath: process.env["TLS_CERT_PATH"] ?? path.join(certsDir, "server.cert"),
   isDev: process.env["NODE_ENV"] !== "production",
